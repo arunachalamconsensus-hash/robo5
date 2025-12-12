@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Teleport Robot</title>
+    <style>
+        body{
+            font-family: Arial;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .arena{
+            width: 500px;
+            height: 250px;
+            border: 2px solid black;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .robot{
+            width: 50px;
+            height: 50px;
+            background: brown;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            border-radius: 10px;
+        }
+
+        /* Simple teleport animation */
+        .teleport{
+            animation: tele 0.4s;
+        }
+
+        @keyframes tele{
+            from{ opacity: 0; }
+            to{ opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Simple Teleport Robot</h1>
+
+<button onclick="teleport()">Teleport</button>
+<button onclick="resetPosition()">Reset</button>
+
+<div class="arena" id="arena">
+    <div class="robot" id="robot"></div>
+</div>
+
+<script>
+function teleport(){
+    const robot = document.getElementById("robot");
+    const arena = document.getElementById("arena");
+
+    // max movement boundaries
+    const maxX = arena.clientWidth - 50;
+    const maxY = arena.clientHeight - 50;
+
+    // random new position
+    const newX = Math.random() * maxX;
+    const newY = Math.random() * maxY;
+
+    // move robot
+    robot.style.left = newX + "px";
+    robot.style.top = newY + "px";
+
+    // animation refresh
+    robot.classList.remove("teleport");
+    void robot.offsetWidth;
+    robot.classList.add("teleport");
+}
+
+function resetPosition(){
+    const robot = document.getElementById("robot");
+    robot.style.left = "20px";
+    robot.style.top = "20px";
+    robot.classList.remove("teleport");
+}
+</script>
+
+</body>
+</html>
